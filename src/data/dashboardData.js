@@ -12,6 +12,7 @@ export const sidebarItems = [
 export const adminSidebarItems = [
   { id: "dashboard", label: "Dashboard" },
   { id: "all-grievances", label: "All Grievances" },
+  { id: "ai-assistant", label: "AI Assistant" },
   { id: "notifications", label: "Notifications" },
   { id: "profile", label: "Profile" },
   { id: "logout", label: "Logout", tone: "danger" },

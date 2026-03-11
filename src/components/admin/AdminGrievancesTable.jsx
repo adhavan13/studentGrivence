@@ -15,7 +15,9 @@ function AdminGrievancesTable({ grievances, onReview }) {
       <header className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <ClipboardList className="h-5 w-5 text-teal-600" />
-          <h2 className="text-lg font-semibold text-slate-900">Recent Grievances</h2>
+          <h2 className="text-lg font-semibold text-slate-900">
+            Recent Grievances
+          </h2>
         </div>
       </header>
 
@@ -35,23 +37,36 @@ function AdminGrievancesTable({ grievances, onReview }) {
           <tbody>
             {grievances.map((grievance) => {
               const needsAttention =
-                grievance.status === "Pending" || grievance.status === "Under Review";
+                grievance.status === "Pending" ||
+                grievance.status === "Under Review";
 
               return (
                 <tr
                   key={grievance.id}
                   className={`border-b border-slate-100 ${needsAttention ? "bg-amber-50/40" : ""}`}
                 >
-                  <td className="px-2 py-3 font-semibold text-slate-700">{grievance.id}</td>
-                  <td className="px-2 py-3 text-slate-700">{grievance.title}</td>
-                  <td className="px-2 py-3 text-slate-600">{grievance.category}</td>
-                  <td className="px-2 py-3 text-slate-600">{grievance.studentName}</td>
-                  <td className="px-2 py-3 text-slate-600">{formatDate(grievance.submittedAt)}</td>
+                  <td className="px-2 py-3 font-semibold text-slate-700">
+                    {grievance.id}
+                  </td>
+                  <td className="px-2 py-3 text-slate-700">
+                    {grievance.title}
+                  </td>
+                  <td className="px-2 py-3 text-slate-600">
+                    {grievance.category}
+                  </td>
+                  <td className="px-2 py-3 text-slate-600">
+                    {grievance.studentName}
+                  </td>
+                  <td className="px-2 py-3 text-slate-600">
+                    {formatDate(grievance.submittedAt)}
+                  </td>
                   <td className="px-2 py-3">
                     <span
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${adminStatusColors[grievance.status] ?? "bg-slate-100 text-slate-700 ring-slate-200"}`}
                     >
-                      {needsAttention ? <ShieldAlert className="h-3.5 w-3.5" /> : null}
+                      {needsAttention ? (
+                        <ShieldAlert className="h-3.5 w-3.5" />
+                      ) : null}
                       {grievance.status}
                     </span>
                   </td>

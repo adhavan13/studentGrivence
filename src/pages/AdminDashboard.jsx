@@ -2,14 +2,22 @@ import { AlertTriangle, CheckCircle2, ClipboardList } from "lucide-react";
 import AdminGrievancesTable from "../components/admin/AdminGrievancesTable";
 
 function AdminDashboard({ grievances, onReviewGrievance }) {
-  const pendingCount = grievances.filter((item) => item.status === "Pending").length;
-  const underReviewCount = grievances.filter((item) => item.status === "Under Review").length;
-  const resolvedCount = grievances.filter((item) => item.status === "Resolved").length;
+  const pendingCount = grievances.filter(
+    (item) => item.status === "Pending",
+  ).length;
+  const underReviewCount = grievances.filter(
+    (item) => item.status === "Under Review",
+  ).length;
+  const resolvedCount = grievances.filter(
+    (item) => item.status === "Resolved",
+  ).length;
 
   return (
     <div className="space-y-5">
       <header>
-        <h1 className="font-heading text-2xl font-bold text-slate-900">Admin Dashboard</h1>
+        <h1 className="font-heading text-2xl font-bold text-slate-900">
+          Admin Dashboard
+        </h1>
         <p className="mt-1 text-sm text-slate-600">
           Manage student grievances, review updates, and resolve pending issues.
         </p>
@@ -21,7 +29,9 @@ function AdminDashboard({ grievances, onReviewGrievance }) {
             <ClipboardList className="h-4 w-4 text-teal-600" />
             <p className="text-sm">Total Grievances</p>
           </div>
-          <p className="mt-3 text-3xl font-bold text-slate-900">{grievances.length}</p>
+          <p className="mt-3 text-3xl font-bold text-slate-900">
+            {grievances.length}
+          </p>
         </article>
 
         <article className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-amber-200">
@@ -29,7 +39,9 @@ function AdminDashboard({ grievances, onReviewGrievance }) {
             <AlertTriangle className="h-4 w-4" />
             <p className="text-sm">Pending</p>
           </div>
-          <p className="mt-3 text-3xl font-bold text-slate-900">{pendingCount}</p>
+          <p className="mt-3 text-3xl font-bold text-slate-900">
+            {pendingCount}
+          </p>
         </article>
 
         <article className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-blue-200">
@@ -37,7 +49,9 @@ function AdminDashboard({ grievances, onReviewGrievance }) {
             <AlertTriangle className="h-4 w-4" />
             <p className="text-sm">Under Review</p>
           </div>
-          <p className="mt-3 text-3xl font-bold text-slate-900">{underReviewCount}</p>
+          <p className="mt-3 text-3xl font-bold text-slate-900">
+            {underReviewCount}
+          </p>
         </article>
 
         <article className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-emerald-200">
@@ -45,7 +59,9 @@ function AdminDashboard({ grievances, onReviewGrievance }) {
             <CheckCircle2 className="h-4 w-4" />
             <p className="text-sm">Resolved</p>
           </div>
-          <p className="mt-3 text-3xl font-bold text-slate-900">{resolvedCount}</p>
+          <p className="mt-3 text-3xl font-bold text-slate-900">
+            {resolvedCount}
+          </p>
         </article>
       </div>
 

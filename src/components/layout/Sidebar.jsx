@@ -58,6 +58,18 @@ const navIcons = {
       <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
     </svg>
   ),
+  "AI Assistant": (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      className={iconClass}
+    >
+      <path d="M12 3v2m0 14v2m9-9h-2M5 12H3m14.36 6.36-1.41-1.41M8.05 8.05 6.64 6.64m10.72 0-1.41 1.41M8.05 15.95l-1.41 1.41" />
+      <circle cx="12" cy="12" r="4" />
+    </svg>
+  ),
   Notifications: (
     <svg
       viewBox="0 0 24 24"

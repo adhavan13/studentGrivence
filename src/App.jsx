@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import AdminGrievancesTable from "./components/admin/AdminGrievancesTable";
 import DashboardOverview from "./components/dashboard/DashboardOverview";
 import DashboardLayout from "./components/layout/DashboardLayout";
 import AdminDashboard from "./pages/AdminDashboard";
+import AIAssistantDashboard from "./pages/AIAssistantDashboard";
+import AllGrievancesPage from "./pages/AllGrievancesPage";
 import GrievanceResolutionPage from "./pages/GrievanceResolutionPage";
 import LoginPage from "./pages/LoginPage";
 import SubmitGrievance from "./pages/SubmitGrievance";
@@ -22,7 +23,9 @@ function App() {
   const [selectedGrievanceId, setSelectedGrievanceId] = useState(
     recentComplaints[0]?.id ?? "",
   );
-  const [adminGrievances, setAdminGrievances] = useState(initialAdminGrievances);
+  const [adminGrievances, setAdminGrievances] = useState(
+    initialAdminGrievances,
+  );
   const [selectedAdminGrievanceId, setSelectedAdminGrievanceId] = useState(
     initialAdminGrievances[0]?.id ?? "",
   );
@@ -61,6 +64,23 @@ function App() {
   };
 
   const handleAdminReview = (grievanceId) => {
+    setSelectedAdminGrievanceId(grievanceId);
+    setCurrentPage("resolve");
+  };
+
+  const handleAdminAssign = (grievanceId) => {
+    setAdminGrievances((previous) =>
+      previous.map((grievance) =>
+        grievance.id === grievanceId && grievance.status === "Pending"
+          ? { ...grievance, status: "Assigned" }
+          : grievance,
+      ),
+    );
+    setSelectedAdminGrievanceId(grievanceId);
+    setCurrentPage("resolve");
+  };
+
+  const handleAdminResolve = (grievanceId) => {
     setSelectedAdminGrievanceId(grievanceId);
     setCurrentPage("resolve");
   };
@@ -109,11 +129,15 @@ function App() {
           );
         case "all-grievances":
           return (
-            <AdminGrievancesTable
+            <AllGrievancesPage
               grievances={adminGrievances}
-              onReview={handleAdminReview}
+              onViewDetails={handleAdminReview}
+              onAssign={handleAdminAssign}
+              onResolve={handleAdminResolve}
             />
           );
+        case "ai-assistant":
+          return <AIAssistantDashboard />;
         case "resolve":
           return selectedAdminGrievance ? (
             <GrievanceResolutionPage
@@ -128,7 +152,9 @@ function App() {
         case "notifications":
           return (
             <div className="rounded-xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-200">
-              <p className="text-slate-600">Admin notifications - Coming soon</p>
+              <p className="text-slate-600">
+                Admin notifications - Coming soon
+              </p>
             </div>
           );
         case "profile":
